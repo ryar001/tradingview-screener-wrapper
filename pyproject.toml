@@ -1,0 +1,25 @@
+[project]
+name = "tv_screener"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dev-utils-jokerssd>=0.4.0",
+    "polars>=1.36.1",
+    "pyyaml>=6.0.3",
+    "rookiepy>=0.5.6",
+    "tradingview-screener>=0.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = "src"
+markers = [
+    "e2e: End-to-End tests",
+]
+

@@ -1,0 +1,83 @@
+
+# Default settings for the TradingView Screener
+
+markets:
+  - america
+  - china
+  # - hongkong
+  # - taiwan
+
+# Concurrency settings
+SEMAPHORE_active: 5
+rate_limit_seconds: 1.0
+
+# Search Limit
+# Recommended: 50-100 to stay safe.
+# TV scanner might throttle or return errors if requesting > 500-1000 frequently.
+# If using many filters (multiplier effect), keep this lower (e.g. 50).
+scan_limit: 10
+
+# Logging configuration
+logging:
+  version: 1
+  disable_existing_loggers: False
+  formatters:
+    json:
+      class: dev_utils.logging_utils.json_formatter.JSONFormatter
+  handlers:
+    console:
+      class: logging.StreamHandler
+      level: INFO
+      formatter: json
+    file:
+      class: logging.FileHandler
+      filename: logs/tv_screener.log
+      level: INFO
+      formatter: json
+  loggers:
+    dev_utils.logging_utils.logging_utils:
+      level: INFO
+      handlers: [console, file]
+      propagate: False
+  root:
+    level: INFO
+    handlers: [console, file]
+
+# Filters to apply
+# List the function names from src/models/filters.py to usage
+filter_func_names:
+  # get_sma_breakout_filters:
+  #   periods: 
+  #     - 20
+  #     - 30
+  #     - 50
+  #     - 60
+  #     - 100
+  #     - 200
+  get_breakdown_filters:
+    periods:
+      - "Low.1M"
+      - "Low.3M"
+      - "Low.6M"
+      - "price_52_week_low"
+      - "Low.All"
+  get_breakout_filters:
+    periods:
+      # - "High.1M"
+      - "High.3M"
+      - "High.6M"
+      - "price_52_week_high"
+      - "High.All"
+
+base_columns:
+  - name
+  - close
+  - volume
+  - market_cap_basic
+
+storage:
+  path: ".data"
+  file_type: "parquet"
+
+
+  
